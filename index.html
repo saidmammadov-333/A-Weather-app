@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Now</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container" id="appContainer">
+    <header class="app-header">
+      <h1 class="app-title">Weather Now</h1>
+      <p class="app-subtitle">How's the sky looking today?</p>
+    </header>
+    <div class="search-wrapper" id="searchWrapper">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search for a place..." autocomplete="off">
+        <button class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+      </div>
+      <div class="dropdown" id="dropdown"></div>
+    </div>
+    <div id="weatherDisplay">
+      <div class="weather-card" id="weatherCard">
+        <div class="city-name" id="cityName">Berlin, Germany</div>
+        <div class="date-text" id="dateText">Tuesday, Aug 5, 2025</div>
+        <div class="temp-main" id="tempMain">20°</div>
+        <div class="details-grid">
+          <div class="detail-item"><span class="detail-label">Feels Like</span><span class="detail-value" id="feelsLike">18°</span></div>
+          <div class="detail-item"><span class="detail-label">Humidity</span><span class="detail-value" id="humidity">46%</span></div>
+          <div class="detail-item"><span class="detail-label">Wind</span><span class="detail-value" id="windSpeed">14 km/h</span></div>
+          <div class="detail-item"><span class="detail-label">Precipitation</span><span class="detail-value" id="precipitation">0 mm</span></div>
+        </div>
+      </div>
+      <div class="forecast-section daily-section">
+        <h3 class="section-title">Daily forecast</h3>
+        <div class="daily-list" id="dailyList"></div>
+      </div>
+      <div class="forecast-section hourly-section">
+        <h3 class="section-title">Hourly forecast</h3>
+        <div class="hourly-list" id="hourlyList"></div>
+      </div>
+    </div>
+    <div id="loadingState" class="loading-state" style="display:none;">Loading...</div>
+    <div id="apiError" class="error-state" style="display:none;">
+      <div class="error-content">
+        <p>Something went wrong</p>
+        <p class="error-message">We couldn't connect to the server (API error). Please try again in a few moments.</p>
+        <button class="retry-btn" id="retryBtn">Retry</button>
+      </div>
+    </div>
+    <div id="noResultState" class="no-result-state" style="display:none;">No search result found!</div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
